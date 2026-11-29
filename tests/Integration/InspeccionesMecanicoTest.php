@@ -300,6 +300,9 @@ final class InspeccionesMecanicoTest extends ApiTestCase
         self::assertSame(404, $this->pedir('GET', "/api/inspecciones/$id")['status']);
         self::assertSame(404, $this->pedir('PATCH', "/api/mecanico/inspecciones/$id", ['accion' => 'rechazar', 'motivo' => 'No es mía'])['status']);
         self::assertSame(404, $this->pedir('POST', "/api/mecanico/inspecciones/$id/firma", [])['status']);
+        // El informe busca la inspección antes de validar el cuerpo: con un cuerpo malo también da 404, no 422
+        self::assertSame(404, $this->pedir('PUT', "/api/mecanico/inspecciones/$id/informe", ['items' => 'malo'])['status']);
+        self::assertSame(404, $this->pedir('PUT', '/api/mecanico/inspecciones/999999/informe', ['items' => 'malo'])['status']);
         self::assertSame([], $this->pedir('GET', '/api/mecanico/inspecciones')['json']['items']);
 
         $this->ingresarComoUsuario(); // un usuario cualquiera
