@@ -353,12 +353,12 @@ Usamos **Claude Code** (Anthropic) como asistente de programación del 29/10 al 
 
 ## Entrega
 
-La entrega final es el tag `Entrega_Final` (25/11). Las correcciones de la devolución final van en los tags `Entrega_Final_Corregida` y `v0.5.1` (el número de `VERSION`), los dos sobre el mismo commit de `main`, en este repo y en el del front:
+La entrega final es el tag `Entrega_Final`, que incluye las correcciones de la devolución final (29/11). Sobre el mismo commit de `main` está `v0.5.1` (el número de `VERSION`), en este repo y en el del front:
 
 ```
-git tag -a Entrega_Final_Corregida -m "Entrega final con las correcciones de la devolución"
+git tag -a Entrega_Final -m "Entrega final"
 git tag -a v0.5.1 -m "Versión 0.5.1"
-git push origin Entrega_Final_Corregida v0.5.1
+git push origin Entrega_Final v0.5.1
 ```
 
 Subir a Classroom el link del repositorio y la URL desplegada (todos los integrantes).
