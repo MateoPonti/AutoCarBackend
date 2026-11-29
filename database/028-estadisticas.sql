@@ -29,8 +29,19 @@ CREATE INDEX IF NOT EXISTS idx_evento_origen ON evento (origen, tipo, created_at
 -- La fórmula de "para vos" (MetaBusqueda\ParaVos): cuánto pesa cada cosa en cada perfil, de 0 (no cuenta) a 5.
 -- Antes estaba fija en el código; ahora el admin la cambia en Parámetros (por ejemplo, si el embudo muestra que
 -- "para vos" convierte poco). Unidad nueva: 'puntos'.
-ALTER TABLE parametro DROP CONSTRAINT IF EXISTS parametro_unidad_check;
-ALTER TABLE parametro ADD CONSTRAINT parametro_unidad_check CHECK (unidad IN ('porcentaje', 'pesos', 'dias', 'veces', 'horas', 'puntos'));
+-- La 033 amplía esta misma restricción con 'autos': si ya tiene 'puntos', no se toca.
+DO $migracion$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'parametro'::regclass AND conname = 'parametro_unidad_check'
+      AND position('''puntos''' in pg_get_constraintdef(oid)) > 0
+  ) THEN
+    ALTER TABLE parametro DROP CONSTRAINT IF EXISTS parametro_unidad_check;
+    ALTER TABLE parametro ADD CONSTRAINT parametro_unidad_check CHECK (unidad IN ('porcentaje', 'pesos', 'dias', 'veces', 'horas', 'puntos'));
+  END IF;
+END;
+$migracion$;
 INSERT INTO parametro (clave, valor, minimo, maximo, unidad, descripcion, orden) VALUES
   ('peso_personal_precio', 3, 0, 5, 'puntos', 'Para vos (uso personal): cuánto pesa el precio', 18),
   ('peso_personal_km', 2, 0, 5, 'puntos', 'Para vos (uso personal): cuánto pesan los kilómetros', 19),

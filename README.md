@@ -210,7 +210,7 @@ El código sólo usa funciones de PHP 8.2 o anteriores, así que la diferencia e
 ## Base de datos (Neon)
 
 1. Crear el proyecto en Neon. En la consola, abrir el **SQL Editor** de la rama `production`, pegar el contenido de `database/schema.sql` y ejecutarlo. Después hacer lo mismo con `database/seed.sql` (datos de prueba).
-   Si la base ya existía de una entrega anterior, en vez de `schema.sql` correr las migraciones en orden: `001-e4.sql`, `002-nombres.sql`, `003-chat.sql`, `004-sesion.sql`, `005-roles.sql`, `006-inspecciones.sql`, `008-separar-version.sql`, `009-solicitud-taller.sql` y `010-publicar-por-partes.sql` (todas se pueden correr más de una vez). Solo en dev, para tener mecánicos de ejemplo: `007-demo-inspecciones-solo-dev.sql`.
+   Si la base ya existía de una entrega anterior, en vez de `schema.sql` correr en orden las migraciones de `database/`, desde la que sigue a la última que tenga hasta la `036-tope-talleres-demo.sql` (de `001-e4.sql` a `036`; todas se pueden correr más de una vez). La lista completa, con qué hace cada una, está en [`database/README.md`](database/README.md). Solo en dev, para tener mecánicos de ejemplo: `007-demo-inspecciones-solo-dev.sql`.
    **Migraciones nuevas:** formato obligatorio `NNN-nombre.sql` con el número que sigue (`008-algo.sql`), idempotentes y con el mismo cambio en `schema.sql`. Reglas completas en [`database/README.md`](database/README.md); una prueba hace fallar el CI si el nombre no cumple.
 2. Botón **Connect** → desactivar **Connection pooling** → copiar host, base (`neondb`), usuario y contraseña. Esos valores van a `DB_HOST`, `DB_NAME`, `DB_USER` y `DB_PASS` (`DB_PORT` es 5432).
 3. Para desarrollar sin tocar producción: **Create child branch** (por ejemplo `dev`) y usar sus datos en el `.env` local.
@@ -347,11 +347,18 @@ El detalle completo (cookie, CSRF, permisos, archivos, encabezados del front, HT
 - **Cambios de estado concurrentes**: los `UPDATE` de estado exigen el estado que se leyó (`... AND estado = :desde`). Si dos personas deciden a la vez, gana la primera y la segunda recibe 409.
 - Login sin pistas: mismo mensaje y mismo costo si el email no existe o la contraseña es incorrecta.
 
+## Uso de inteligencia artificial
+
+Usamos **Claude Code** (Anthropic) como asistente de programación del 29/10 al 25/11, en este repo y en el del front: para escribir código a partir de las reglas que definimos nosotros, buscar errores, escribir pruebas y redactar documentación. Cada cambio lo revisamos, lo probamos en dev y lo pasamos a main nosotros. El detalle (qué, para qué y en qué partes del código) está en [Entrega_Final/uso-de-ia.md](https://github.com/Fedekasparian/AutoCar/blob/main/Entrega_Final/uso-de-ia.md) del repo del front.
+
 ## Entrega
 
+La entrega final es el tag `Entrega_Final` (25/11). Las correcciones de la devolución final van en los tags `Entrega_Final_Corregida` y `v0.5.1` (el número de `VERSION`), los dos sobre el mismo commit de `main`, en este repo y en el del front:
+
 ```
-git tag entrega-3
-git push origin entrega-3
+git tag -a Entrega_Final_Corregida -m "Entrega final con las correcciones de la devolución"
+git tag -a v0.5.1 -m "Versión 0.5.1"
+git push origin Entrega_Final_Corregida v0.5.1
 ```
 
 Subir a Classroom el link del repositorio y la URL desplegada (todos los integrantes).

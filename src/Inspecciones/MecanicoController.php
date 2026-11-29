@@ -108,6 +108,7 @@ final class MecanicoController
      */
     public function guardarInforme(int $id): void
     {
+        self::propia($id); // primero que sea suya: un id ajeno da 404 aunque el cuerpo venga mal
         $in = Request::json();
         [$items, $error] = Checklist::validarItems($in['items'] ?? null, false);
         if ($error !== null) {
