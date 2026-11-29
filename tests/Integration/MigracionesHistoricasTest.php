@@ -45,6 +45,7 @@ final class MigracionesHistoricasTest extends TestCase
         for ($vez = 0; $vez < 2; $vez++) {
             $this->ejecutar('001-e4.sql');
             $this->ejecutar('024-auto-vendido-y-fondo.sql');
+            $this->ejecutar('028-estadisticas.sql');
             $this->ejecutar('036-tope-talleres-demo.sql');
         }
 
