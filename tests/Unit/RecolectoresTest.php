@@ -27,6 +27,7 @@ final class RecolectoresTest extends TestCase
     {
         self::assertTrue(Http::transitorio(200, 'Operation timed out after 45010 milliseconds with 26280 bytes received'));
         self::assertTrue(Http::transitorio(0, 'Could not resolve host'));
+        self::assertTrue(Http::transitorio(400, ''), 'MercadoLibre a veces responde 400 una sola vez');
         self::assertTrue(Http::transitorio(429, ''));
         self::assertTrue(Http::transitorio(503, ''));
         self::assertFalse(Http::transitorio(403, ''), 'un bloqueo no se reintenta');
