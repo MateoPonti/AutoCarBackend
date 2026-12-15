@@ -1,4 +1,4 @@
-# Corrida diaria del scraper en GitHub Actions: lo mismo que recolectores/diario.bat en la PC.
+# Corrida semanal del scraper en GitHub Actions: lo mismo que recolectores/diario.bat en la PC.
 # Recolecta Autocosmos y MercadoLibre, arma los modelos del comparador y carga la corrida en el metabuscador.
 # Kavak NO va acá: responde 403 a los servidores de GitHub (bloquea IP de centros de datos; desde la PC anda).
 # Se corre a mano en la PC y se carga en prod (ver recolectores/README.md).
@@ -18,10 +18,10 @@ name: Scraper
 
 on:
   schedule:
-    # Todos los días a las 03:17 UTC = 00:17 en Argentina. GitHub demora los programados (en la hora en punto, horas:
-    # el de las 09:00 arrancaba entre las 16:30 y las 19:45 UTC, y alguno no corrió): bien temprano y en un minuto no
-    # redondo, para que aun con demora la corrida esté cargada a la mañana.
-    - cron: '17 3 * * *'
+    # Una vez por semana, los lunes a las 03:17 UTC = domingo 00:17 en Argentina (hasta el 15/12/2026 era todos los
+    # días; terminada la cursada alcanza con mantener los precios al día). GitHub demora los programados (en la hora en
+    # punto, horas): por eso un minuto no redondo.
+    - cron: '17 3 * * 1'
   workflow_dispatch:
 
 permissions:
